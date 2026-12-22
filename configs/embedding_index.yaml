@@ -1,0 +1,22 @@
+# DINOv2 Visual Recognition & Image Retrieval Index Configuration
+experiment_name: recog_dinov2_vits14
+seed: 42
+
+model:
+  # Apache-2.0 licensed foundation model (prefer DINOv2 for permissive commercial compliance)
+  backbone: facebook/dinov2-small
+  embedding_dim: 384
+  image_size: 224
+  normalize: true
+  use_fp16: true
+
+data:
+  gallery_dir: data/splits/classification/train
+  query_dir: data/splits/classification/test
+  batch_size: 64
+  num_workers: 4
+
+index:
+  output_dir: data/indices/dinov2
+  backend: faiss_flat_ip   # falls back automatically to numpy cosine matrix if faiss is absent
+  top_k: [1, 5, 10]

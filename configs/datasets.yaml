@@ -1,0 +1,92 @@
+# VisionForge Dataset Catalog Configuration
+# Used by src/visionforge/data/download.py, clean.py, label.py, and eval/baseline.py
+
+datasets:
+  classification:
+    name: imagenette2-320
+    display_name: Imagenette (10-class ImageNet subset)
+    source: fastai
+    url: https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-320.tgz
+    license: Apache-2.0 / ImageNet research terms
+    num_classes: 10
+    raw_dir: data/raw/imagenette2-320
+    cleaned_dir: data/cleaned/classification
+    splits_dir: data/splits/classification
+    class_names:
+      - tench
+      - English springer
+      - cassette player
+      - chain saw
+      - church
+      - French horn
+      - garbage truck
+      - gas pump
+      - golf ball
+      - parachute
+    independent_test:
+      name: oxford_iiit_pet_cls
+      description: Optional cross-domain robustness & calibration check
+      torchvision_dataset: OxfordIIITPet
+      raw_dir: data/raw/oxford_iiit_pet
+
+  detection:
+    name: coco128
+    display_name: COCO128 (80-class detection & smoke-test benchmark)
+    source: ultralytics
+    url: https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128.zip
+    license: CC-BY-4.0 (COCO annotations)
+    num_classes: 80
+    raw_dir: data/raw/coco128
+    cleaned_dir: data/cleaned/detection
+    splits_dir: data/splits/detection
+    yolo_yaml: data/splits/detection/dataset.yaml
+    full_benchmark_note: "Scale to COCO2017 or Pascal VOC 2007+2012 on Cloud GPU (A10/L4/A100)."
+
+  segmentation:
+    name: oxford_iiit_pet_seg
+    display_name: Oxford-IIIT Pet Trimap Semantic Segmentation
+    source: oxford_vgg
+    images_url: https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz
+    annotations_url: https://www.robots.ox.ac.uk/~vgg/data/pets/data/annotations.tar.gz
+    license: CC-BY-SA-4.0
+    num_classes: 3
+    class_names:
+      - foreground
+      - background
+      - boundary
+    raw_dir: data/raw/oxford_iiit_pet
+    cleaned_dir: data/cleaned/segmentation
+    splits_dir: data/splits/segmentation
+    instance_seg_alternative:
+      name: coco128-seg
+      url: https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128-seg.zip
+      num_classes: 80
+
+  visual_recognition:
+    name: oxford_iiit_pet_retrieval
+    display_name: Oxford-IIIT Pet (37-breed retrieval & k-NN recognition)
+    source: oxford_vgg
+    license: CC-BY-SA-4.0
+    raw_dir: data/raw/oxford_iiit_pet
+    index_dir: data/indices/dinov2
+    gallery_split: trainval
+    query_split: test
+
+cleaning:
+  min_width: 64
+  min_height: 64
+  max_aspect_ratio: 6.0
+  min_blur_variance: 25.0
+  min_brightness: 8.0
+  max_brightness: 247.0
+  dedup_exact_md5: true
+  dedup_perceptual_dhash: true
+  dhash_hamming_threshold: 4
+  allowed_extensions: [".jpg", ".jpeg", ".png", ".webp", ".bmp"]
+
+splitting:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+  stratified: true

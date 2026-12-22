@@ -1,0 +1,53 @@
+# Model Export, Quantization & Inference Benchmarking Configuration
+seed: 42
+
+targets:
+  classification:
+    enabled: true
+    task: classification
+    architecture: mobilenetv4_conv_medium.e500_r256_in1k
+    checkpoint: models/artifacts/classification/v1.0.0/model.pt
+    input_shape: [1, 3, 256, 256]
+    opset: 17
+    output_dir: models/artifacts/classification/v1.0.0
+    quantize_int8: true
+    dynamic_batch: true
+
+  detection:
+    enabled: true
+    task: detection
+    architecture: yolo11s
+    checkpoint: models/artifacts/detection/v1.0.0/best.pt
+    input_shape: [1, 3, 640, 640]
+    opset: 17
+    output_dir: models/artifacts/detection/v1.0.0
+    quantize_int8: false
+    dynamic_batch: false
+
+  segmentation:
+    enabled: true
+    task: segmentation
+    architecture: nvidia/segformer-b0-finetuned-ade-512-512
+    checkpoint: models/artifacts/segmentation/v1.0.0/model.pt
+    input_shape: [1, 3, 512, 512]
+    opset: 17
+    output_dir: models/artifacts/segmentation/v1.0.0
+    quantize_int8: true
+    dynamic_batch: true
+
+  recognition:
+    enabled: true
+    task: recognition
+    architecture: facebook/dinov2-small
+    checkpoint: models/artifacts/recognition/v1.0.0/model.pt
+    input_shape: [1, 3, 224, 224]
+    opset: 17
+    output_dir: models/artifacts/recognition/v1.0.0
+    quantize_int8: true
+    dynamic_batch: true
+
+benchmark:
+  warmup_runs: 10
+  timed_runs: 50
+  providers: ["CPUExecutionProvider"]
+  output_report: reports/optimization_benchmark.json

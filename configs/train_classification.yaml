@@ -1,0 +1,46 @@
+# Classification Fine-Tuning Configuration (Cloud GPU ready)
+experiment_name: cls_mobilenetv4_imagenette
+seed: 42
+
+data:
+  train_dir: data/splits/classification/train
+  val_dir: data/splits/classification/val
+  test_dir: data/splits/classification/test
+  image_size: 256
+  num_workers: 4
+  pin_memory: true
+
+model:
+  # Supported timm backbones:
+  # - mobilenetv4_conv_medium.e500_r256_in1k (fast edge/mobile)
+  # - tf_efficientnetv2_s.in21k_ft_in1k (strong accuracy/speed)
+  # - convnext_tiny.fb_in22k_ft_in1k (modern ConvNet)
+  # - vit_small_patch14_dinov2.lvd142m (SSL foundation backbone, use image_size=518 or dynamic_img_size)
+  architecture: mobilenetv4_conv_medium.e500_r256_in1k
+  pretrained: true
+  drop_rate: 0.2
+  drop_path_rate: 0.1
+  freeze_backbone_epochs: 2
+  linear_probe_only: false
+
+training:
+  epochs: 20
+  batch_size: 64
+  grad_accum_steps: 1
+  optimizer: adamw
+  lr: 3.0e-4
+  backbone_lr_mult: 0.2
+  weight_decay: 0.02
+  scheduler: cosine
+  warmup_epochs: 2
+  label_smoothing: 0.1
+  mixup_alpha: 0.2
+  amp: true
+  amp_dtype: bf16
+  grad_clip_norm: 1.0
+  early_stopping_patience: 6
+
+output:
+  dir: runs/classification/mobilenetv4_imagenette
+  save_best_only: true
+  export_confusion_matrix: true

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "portfolio": "VisionForge",
+  "updated_at_utc": "2026-12-22T04:01:00Z",
+  "models": {
+    "classification": {
+      "active_version": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "task": "classification",
+          "version": "1.0.0",
+          "stage": "candidate",
+          "status": "awaiting_training",
+          "architecture": "mobilenetv4_conv_medium.e500_r256_in1k",
+          "dataset": "imagenette2-320",
+          "license": "Apache-2.0",
+          "format": "onnx",
+          "weights_path": "models/artifacts/classification/v1.0.0/model.onnx",
+          "labels_path": "models/artifacts/classification/v1.0.0/labels.json",
+          "input_size": [256, 256],
+          "sha256": null,
+          "metrics": {},
+          "registered_at_utc": "2026-12-22T04:01:00Z",
+          "notes": "Train via notebooks/01_classification_finetune_colab.ipynb and re-register with checksum."
+        }
+      }
+    },
+    "detection": {
+      "active_version": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "task": "detection",
+          "version": "1.0.0",
+          "stage": "candidate",
+          "status": "awaiting_training",
+          "architecture": "yolo11s",
+          "dataset": "coco128",
+          "license": "AGPL-3.0 (Enterprise opt.)",
+          "format": "onnx",
+          "weights_path": "models/artifacts/detection/v1.0.0/model.onnx",
+          "labels_path": null,
+          "input_size": [640, 640],
+          "sha256": null,
+          "metrics": {},
+          "registered_at_utc": "2026-12-22T04:01:00Z",
+          "notes": "Train via notebooks/02_detection_segmentation_yolo_colab.ipynb. Verify AGPL-3.0 vs Enterprise license."
+        }
+      }
+    },
+    "segmentation": {
+      "active_version": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "task": "segmentation",
+          "version": "1.0.0",
+          "stage": "candidate",
+          "status": "awaiting_training",
+          "architecture": "nvidia/segformer-b0-finetuned-ade-512-512",
+          "dataset": "oxford_iiit_pet_seg",
+          "license": "Apache-2.0 / MIT",
+          "format": "onnx",
+          "weights_path": "models/artifacts/segmentation/v1.0.0/model.onnx",
+          "labels_path": null,
+          "input_size": [512, 512],
+          "sha256": null,
+          "metrics": {},
+          "registered_at_utc": "2026-12-22T04:01:00Z",
+          "notes": "Fine-tune with train_segmentation.py (semantic SegFormer-B0 or instance YOLO11n-seg)."
+        }
+      }
+    },
+    "visual_recognition": {
+      "active_version": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "task": "visual_recognition",
+          "version": "1.0.0",
+          "stage": "candidate",
+          "status": "awaiting_training",
+          "architecture": "facebook/dinov2-small",
+          "dataset": "oxford_iiit_pet_retrieval",
+          "license": "Apache-2.0",
+          "format": "onnx",
+          "weights_path": "models/artifacts/recognition/v1.0.0/model.onnx",
+          "labels_path": null,
+          "input_size": [224, 224],
+          "sha256": null,
+          "metrics": {},
+          "registered_at_utc": "2026-12-22T04:01:00Z",
+          "notes": "Build embedding gallery via notebooks/03_dinov2_visual_recognition_colab.ipynb."
+        }
+      }
+    }
+  }
+}

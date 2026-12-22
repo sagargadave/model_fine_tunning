@@ -1,0 +1,26 @@
+services:
+  visionforge-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: visionforge-api
+    ports:
+      - "8000:8000"
+    environment:
+      VISIONFORGE_ENV: production
+      VISIONFORGE_BACKEND: auto
+      VISIONFORGE_DEVICE: cpu
+      VISIONFORGE_DEMO_MODE: ${VISIONFORGE_DEMO_MODE:-true}
+      VISIONFORGE_REGISTRY_PATH: /app/models/registry.json
+      VISIONFORGE_MODELS_DIR: /app/models
+      VISIONFORGE_INDEX_DIR: /app/data/indices/dinov2
+    volumes:
+      - ./models/artifacts:/app/models/artifacts:ro
+      - ./models/registry.json:/app/models/registry.json:ro
+      - ./data/indices:/app/data/indices:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

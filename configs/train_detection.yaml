@@ -1,0 +1,41 @@
+# Object Detection Fine-Tuning Configuration (Ultralytics YOLO11 / YOLO26)
+experiment_name: det_yolo11s_coco128
+seed: 42
+
+model:
+  # Options: yolo11n.pt, yolo11s.pt, yolo11m.pt, yolo26n.pt, yolo26s.pt
+  # NOTE: Ultralytics weights are AGPL-3.0 for open-source / research; commercial closed-source requires Enterprise license.
+  weights: yolo11s.pt
+  imgsz: 640
+
+data:
+  yaml: data/splits/detection/dataset.yaml
+  val_split: val
+  test_split: test
+
+training:
+  epochs: 50
+  batch: 16
+  device: "0"
+  workers: 4
+  patience: 15
+  optimizer: AdamW
+  lr0: 1.0e-3
+  lrf: 0.01
+  weight_decay: 5.0e-4
+  warmup_epochs: 3.0
+  freeze: 10
+  cos_lr: true
+  amp: true
+  mosaic: 1.0
+  close_mosaic: 10
+  mixup: 0.1
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+
+output:
+  project: runs/detection
+  name: yolo11s_coco128
+  exist_ok: true

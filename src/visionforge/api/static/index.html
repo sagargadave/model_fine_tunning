@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionForge — Computer Vision Model Portfolio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">VF</div>
+      <div>
+        <h1>VisionForge Studio</h1>
+        <p class="subtitle">Classification · Object Detection · Segmentation · Visual Recognition</p>
+      </div>
+    </div>
+    <div class="status-group">
+      <span id="healthBadge" class="badge badge-muted">Connecting...</span>
+      <span id="modeBadge" class="badge badge-muted">Mode: --</span>
+      <a href="/docs" target="_blank" class="btn btn-ghost btn-sm">OpenAPI Docs ↗</a>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <button class="nav-tab active" data-view="analyzer">Image Analyzer</button>
+    <button class="nav-tab" data-view="registry">Model Portfolio &amp; Registry</button>
+    <button class="nav-tab" data-view="gallery">Visual Recognition Gallery</button>
+  </nav>
+
+  <main class="container">
+    <!-- VIEW 1: ANALYZER -->
+    <section id="view-analyzer" class="view active">
+      <div class="workspace-grid">
+        <!-- Left column: upload + canvas + controls -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Input &amp; Visual Overlay</h2>
+            <div class="header-actions">
+              <button id="sampleBtn" class="btn btn-ghost btn-sm" type="button">Load Sample Scene</button>
+              <label class="btn btn-secondary btn-sm" for="fileInput">Upload Image</label>
+              <input id="fileInput" type="file" accept="image/*" hidden />
+            </div>
+          </div>
+
+          <div id="dropZone" class="canvas-stage">
+            <canvas id="previewCanvas" width="760" height="460"></canvas>
+            <div id="dropHint" class="drop-hint">
+              <div class="drop-icon">⬡</div>
+              <p><strong>Drop an image here</strong> or click Upload Image</p>
+              <span>PNG, JPEG, WebP · Or generate a built-in synthetic test scene</span>
+            </div>
+          </div>
+
+          <div class="task-bar">
+            <button class="task-pill active" data-task="unified">Unified</button>
+            <button class="task-pill" data-task="classification">Classify</button>
+            <button class="task-pill" data-task="detection">Detect</button>
+            <button class="task-pill" data-task="segmentation">Segment</button>
+            <button class="task-pill" data-task="visual_recognition">Recognize</button>
+          </div>
+
+          <div class="controls-row">
+            <label class="control">
+              <span>Det. Confidence: <strong id="confVal">0.25</strong></span>
+              <input id="confSlider" type="range" min="0.05" max="0.95" step="0.05" value="0.25" />
+            </label>
+            <label class="control">
+              <span>Mask Opacity: <strong id="opacityVal">0.55</strong></span>
+              <input id="opacitySlider" type="range" min="0" max="1" step="0.05" value="0.55" />
+            </label>
+            <label class="control">
+              <span>Top-K: <strong id="topkVal">5</strong></span>
+              <input id="topkSlider" type="range" min="1" max="10" step="1" value="5" />
+            </label>
+          </div>
+
+          <div class="run-row">
+            <button id="analyzeBtn" class="btn btn-primary" type="button" disabled>Run Analysis</button>
+            <span id="latencySummary" class="meta-text">Ready</span>
+          </div>
+        </div>
+
+        <!-- Right column: structured results -->
+        <div class="card results-card">
+          <div class="card-header">
+            <h2>Analysis Output</h2>
+            <button id="toggleJsonBtn" class="btn btn-ghost btn-sm" type="button">Raw JSON</button>
+          </div>
+
+          <div id="errorBanner" class="banner banner-error hidden"></div>
+          <div id="demoBanner" class="banner banner-warn hidden">
+            Demo mode is active — outputs use lightweight OpenCV preview heuristics until trained ONNX weights are mounted in <code>models/artifacts/</code>.
+          </div>
+
+          <div id="resultsContainer" class="results-stack">
+            <div class="empty-state">
+              Load or drop an image and click <strong>Run Analysis</strong> to inspect predictions, bounding boxes, segmentation masks, and DINOv2 embeddings.
+            </div>
+          </div>
+
+          <pre id="jsonViewer" class="json-viewer hidden"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MODEL REGISTRY -->
+    <section id="view-registry" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>Versioned Model Portfolio</h2>
+          <button id="refreshModelsBtn" class="btn btn-secondary btn-sm" type="button">Refresh Registry</button>
+        </div>
+        <div id="modelsGrid" class="models-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GALLERY -->
+    <section id="view-gallery" class="view">
+      <div class="workspace-grid gallery-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Add Reference Image to Index</h2>
+          </div>
+          <form id="galleryForm" class="form-stack">
+            <label class="field">
+              <span>Item ID</span>
+              <input id="galleryId" type="text" placeholder="e.g. product_001" required />
+            </label>
+            <label class="field">
+              <span>Class / Label</span>
+              <input id="galleryLabel" type="text" placeholder="e.g. golden_retriever" required />
+            </label>
+            <label class="field">
+              <span>Image File</span>
+              <input id="galleryFile" type="file" accept="image/*" required />
+            </label>
+            <button class="btn btn-primary" type="submit">Embed &amp; Add to Gallery</button>
+            <div id="galleryStatus" class="meta-text"></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Indexed Gallery Items</h2>
+            <button id="refreshGalleryBtn" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+          </div>
+          <div id="galleryItemsList" class="gallery-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

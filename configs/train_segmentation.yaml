@@ -1,0 +1,45 @@
+# Image Segmentation Fine-Tuning Configuration
+# Supports mode: "semantic" (SegFormer / DeepLabV3+) or "instance" (YOLO11-seg)
+experiment_name: seg_segformer_b0_pets
+mode: semantic
+seed: 42
+
+data:
+  images_dir: data/raw/oxford_iiit_pet/images
+  masks_dir: data/raw/oxford_iiit_pet/annotations/trimaps
+  train_list: data/splits/segmentation/train.txt
+  val_list: data/splits/segmentation/val.txt
+  test_list: data/splits/segmentation/test.txt
+  image_size: 512
+  num_classes: 3
+  class_names: [foreground, background, boundary]
+  ignore_index: 255
+  # Oxford trimaps use pixel values {1: fg, 2: bg, 3: boundary}; subtract 1 to map to {0, 1, 2}.
+  mask_value_offset: -1
+  num_workers: 4
+
+semantic_model:
+  # Hugging Face SegFormer or torchvision DeepLabV3
+  family: segformer
+  pretrained_id: nvidia/segformer-b0-finetuned-ade-512-512
+  # Alternative: family: deeplabv3, pretrained_id: deeplabv3_resnet50
+
+instance_model:
+  weights: yolo11n-seg.pt
+  data_yaml: coco128-seg.yaml
+  imgsz: 640
+
+training:
+  epochs: 25
+  batch_size: 16
+  lr: 6.0e-5
+  weight_decay: 0.01
+  scheduler: cosine
+  warmup_epochs: 2
+  ce_weight: 0.5
+  dice_weight: 0.5
+  amp: true
+  early_stopping_patience: 6
+
+output:
+  dir: runs/segmentation/segformer_b0_pets

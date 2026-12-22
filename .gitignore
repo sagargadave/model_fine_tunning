@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Data & raw artifacts (tracked separately via dataset manifests / DVC)
+data/raw/
+data/cleaned/
+data/splits/
+data/indices/
+*.tar
+*.tar.gz
+*.zip
+
+# Trained model weights (use registry.json + cloud storage / release bundles)
+models/artifacts/
+*.pt
+*.pth
+*.onnx
+*.engine
+runs/
+wandb/
+
+# Local outputs & IDE
+reports/*.png
+reports/*.json
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
