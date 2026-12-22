@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # VisionForge — Computer Vision Model Portfolio
 
 An end-to-end, modular computer vision portfolio covering **image classification**, **object detection**, **image segmentation**, and **visual recognition / similarity search** — engineered for **cloud GPU fine-tuning** (Colab / Kaggle / RunPod / AWS) and lightweight **ONNX Runtime + FastAPI** production serving.
@@ -86,3 +87,6 @@ python scripts/package_release.py --version 1.0.0 --output dist/release
 ```bash
 pytest -v
 ```
+=======
+# model_fine_tunning
+>>>>>>> ba60c66f586248ffb1a5677575a0d5fb786fc31d
